@@ -1,0 +1,62 @@
+<!-- Header -->
+<header class="bg-white shadow-sm sticky top-0 z-50">
+    <nav class="container mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+            <!-- Logo -->
+            <a href="{{ url_for('index') }}" class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-ronlon-600 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-xl">R</span>
+                </div>
+                <div>
+                    <span class="text-2xl font-bold text-gray-900">{{ config.brand.name }}</span>
+                    <p class="text-xs text-gray-500">Professional Cleaning Equipment</p>
+                </div>
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="{{ url_for('index') }}" class="text-gray-700 hover:text-ronlon-600 transition-colors font-medium">Home</a>
+                <a href="{{ url_for('products') }}" class="text-gray-700 hover:text-ronlon-600 transition-colors font-medium">Products</a>
+                <a href="{{ url_for('about') }}" class="text-gray-700 hover:text-ronlon-600 transition-colors font-medium">About</a>
+                <a href="{{ url_for('contact') }}" class="text-gray-700 hover:text-ronlon-600 transition-colors font-medium">Contact</a>
+            </div>
+            
+            <!-- Contact Button -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="tel:{{ config.contact.phone | replace(' ', '') }}" class="flex items-center gap-2 text-gray-700 hover:text-ronlon-600">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    <span class="font-medium">{{ config.contact.phone }}</span>
+                </a>
+                <a href="{{ url_for('contact') }}" class="bg-ronlon-600 text-white px-6 py-2 rounded-lg hover:bg-ronlon-700 transition-colors font-medium">
+                    Get Quote
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2">
+                <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t pt-4">
+            <div class="flex flex-col gap-4">
+                <a href="{{ url_for('index') }}" class="text-gray-700 hover:text-ronlon-600 font-medium">Home</a>
+                <a href="{{ url_for('products') }}" class="text-gray-700 hover:text-ronlon-600 font-medium">Products</a>
+                <a href="{{ url_for('about') }}" class="text-gray-700 hover:text-ronlon-600 font-medium">About</a>
+                <a href="{{ url_for('contact') }}" class="text-gray-700 hover:text-ronlon-600 font-medium">Contact</a>
+                <a href="{{ url_for('contact') }}" class="bg-ronlon-600 text-white px-6 py-2 rounded-lg text-center font-medium">
+                    Get Quote
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<script>
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+    });
+</script>

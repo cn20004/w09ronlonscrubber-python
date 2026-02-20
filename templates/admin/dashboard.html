@@ -1,0 +1,116 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Total Products</p>
+                <p class="text-3xl font-bold text-gray-900">{{ stats.products }}</p>
+            </div>
+            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
+                <i data-lucide="package" class="w-6 h-6 text-orange-600"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Published Blogs</p>
+                <p class="text-3xl font-bold text-gray-900">{{ stats.blogs }}</p>
+            </div>
+            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                <i data-lucide="file-text" class="w-6 h-6 text-blue-600"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">New Inquiries</p>
+                <p class="text-3xl font-bold text-gray-900">{{ stats.inquiries }}</p>
+            </div>
+            <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
+                <i data-lucide="mail" class="w-6 h-6 text-red-600"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Total Inquiries</p>
+                <p class="text-3xl font-bold text-gray-900">{{ stats.total_inquiries }}</p>
+            </div>
+            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                <i data-lucide="users" class="w-6 h-6 text-green-600"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+    <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+    <div class="flex flex-wrap gap-4">
+        <a href="{{ url_for('admin_product_add') }}" class="inline-flex items-center gap-2 bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Add Product
+        </a>
+        <a href="{{ url_for('admin_blog_add') }}" class="inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Add Blog Post
+        </a>
+        <a href="{{ url_for('admin_seo') }}" class="inline-flex items-center gap-2 bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            SEO Settings
+        </a>
+        <a href="{{ url_for('sitemap') }}" target="_blank" class="inline-flex items-center gap-2 bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+            <i data-lucide="sitemap" class="w-4 h-4"></i>
+            View Sitemap
+        </a>
+    </div>
+</div>
+
+<!-- Recent Inquiries -->
+<div class="bg-white rounded-xl shadow-sm">
+    <div class="p-6 border-b border-gray-100">
+        <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold text-gray-900">Recent Inquiries</h3>
+            <a href="{{ url_for('admin_inquiries') }}" class="text-sm text-orange-600 hover:underline">View All</a>
+        </div>
+    </div>
+    
+    {% if recent_inquiries %}
+    <div class="divide-y divide-gray-100">
+        {% for inquiry in recent_inquiries %}
+        <div class="p-4 hover:bg-gray-50 transition-colors">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-medium text-gray-900">{{ inquiry.name }}</span>
+                        {% if not inquiry.is_read %}
+                        <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                        {% endif %}
+                    </div>
+                    <p class="text-sm text-gray-500">{{ inquiry.email }}</p>
+                    <p class="text-sm text-gray-600 mt-1">{{ inquiry.message[:100] }}{% if inquiry.message|length > 100 %}...{% endif %}</p>
+                </div>
+                <span class="text-xs text-gray-400">{{ inquiry.created_at.strftime('%Y-%m-%d') }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="p-8 text-center text-gray-500">
+        No inquiries yet
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

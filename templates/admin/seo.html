@@ -1,0 +1,117 @@
+{% extends "admin/base.html" %}
+
+{% block title %}SEO Settings{% endblock %}
+{% block page_title %}Global SEO Settings{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl">
+    <div class="mb-6">
+        <p class="text-gray-500">Configure global SEO settings for your website</p>
+    </div>
+
+    <form method="POST" class="space-y-6">
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-6">Site Information</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Site Name</label>
+                    <input type="text" name="site_name" value="{{ seo.site_name }}"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Site URL</label>
+                    <input type="url" name="site_url" value="{{ seo.site_url }}"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                           placeholder="https://yourdomain.com">
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-6">Default Meta Tags</h3>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Default Title</label>
+                    <input type="text" name="default_title" value="{{ seo.default_title }}"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Default Description</label>
+                    <textarea name="default_description" rows="3"
+                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">{{ seo.default_description }}</textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Default Keywords</label>
+                    <input type="text" name="default_keywords" value="{{ seo.default_keywords }}"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                           placeholder="keyword1, keyword2, keyword3">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Default OG Image</label>
+                    <input type="text" name="og_image" value="{{ seo.og_image }}"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                           placeholder="/static/images/og-image.png">
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-6">Analytics & Verification</h3>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Google Analytics ID</label>
+                    <input type="text" name="google_analytics_id" value="{{ seo.google_analytics_id }}"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                           placeholder="G-XXXXXXXXXX">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Google Site Verification</label>
+                    <input type="text" name="google_site_verification" value="{{ seo.google_site_verification }}"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                           placeholder="Verification code">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Bing Site Verification</label>
+                    <input type="text" name="bing_site_verification" value="{{ seo.bing_site_verification }}"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                           placeholder="Verification code">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sitemap Info -->
+        <div class="bg-blue-50 rounded-xl p-6">
+            <div class="flex items-start gap-4">
+                <i data-lucide="info" class="w-6 h-6 text-blue-600 mt-0.5"></i>
+                <div>
+                    <h4 class="font-medium text-blue-900">Sitemap</h4>
+                    <p class="text-sm text-blue-700 mt-1">
+                        Your sitemap is automatically generated at <a href="{{ url_for('sitemap') }}" target="_blank" class="underline">{{ seo.site_url }}/sitemap.xml</a>
+                    </p>
+                    <p class="text-sm text-blue-700 mt-1">
+                        Make sure to submit it to Google Search Console and Bing Webmaster Tools.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <button type="submit" class="bg-orange-600 text-white px-6 py-3 rounded-lg hover:bg-orange-700 transition-colors font-medium">
+                Save Settings
+            </button>
+            <a href="{{ url_for('admin_seo') }}" class="px-6 py-3 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors">
+                Reset
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

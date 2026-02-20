@@ -1,0 +1,90 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Blog Posts{% endblock %}
+{% block page_title %}Blog Management{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <div>
+        <p class="text-gray-500">Manage your blog posts</p>
+    </div>
+    <a href="{{ url_for('admin_blog_add') }}" class="inline-flex items-center gap-2 bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        Add Blog Post
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <table class="w-full">
+        <thead class="bg-gray-50 border-b border-gray-100">
+            <tr>
+                <th class="text-left px-6 py-4 text-sm font-medium text-gray-500">Post</th>
+                <th class="text-left px-6 py-4 text-sm font-medium text-gray-500">Category</th>
+                <th class="text-left px-6 py-4 text-sm font-medium text-gray-500">Status</th>
+                <th class="text-left px-6 py-4 text-sm font-medium text-gray-500">Date</th>
+                <th class="text-right px-6 py-4 text-sm font-medium text-gray-500">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            {% for blog in blogs %}
+            <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden">
+                            {% if blog.image %}
+                            <img src="{{ blog.image }}" alt="{{ blog.title }}" class="w-full h-full object-cover">
+                            {% else %}
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i data-lucide="file-text" class="w-6 h-6 text-gray-400"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900">{{ blog.title }}</p>
+                            <p class="text-sm text-gray-500">{{ blog.slug }}</p>
+                        </div>
+                    </div>
+                </td>
+                <td class="px-6 py-4">
+                    <span class="text-sm text-gray-600">{{ blog.category or 'Uncategorized' }}</span>
+                </td>
+                <td class="px-6 py-4">
+                    {% if blog.is_published %}
+                    <span class="px-2 py-1 text-xs rounded bg-green-100 text-green-700">Published</span>
+                    {% else %}
+                    <span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-700">Draft</span>
+                    {% endif %}
+                </td>
+                <td class="px-6 py-4">
+                    <span class="text-sm text-gray-500">{{ (blog.published_at or blog.created_at).strftime('%Y-%m-%d') }}</span>
+                </td>
+                <td class="px-6 py-4">
+                    <div class="flex items-center justify-end gap-2">
+                        {% if blog.is_published %}
+                        <a href="{{ url_for('blog_detail', slug=blog.slug) }}" target="_blank" class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                        {% endif %}
+                        <a href="{{ url_for('admin_blog_edit', id=blog.id) }}" class="p-2 text-gray-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </a>
+                        <form action="{{ url_for('admin_blog_delete', id=blog.id) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this blog post?')">
+                            <button type="submit" class="p-2 text-gray-400 hover:text-red-600 transition-colors">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if not blogs %}
+<div class="bg-white rounded-xl shadow-sm p-12 text-center">
+    <i data-lucide="file-text" class="w-12 h-12 text-gray-300 mx-auto mb-4"></i>
+    <p class="text-gray-500">No blog posts yet. Write your first post!</p>
+</div>
+{% endif %}
+{% endblock %}

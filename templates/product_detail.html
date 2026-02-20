@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - {{ config.site.name }}{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-12">
+    <!-- Breadcrumb -->
+    <nav class="mb-8">
+        <ol class="flex items-center gap-2 text-sm">
+            <li><a href="{{ url_for('index') }}" class="text-gray-600 hover:text-ronlon-600">Home</a></li>
+            <li><span class="text-gray-400">/</span></li>
+            <li><a href="{{ url_for('products') }}" class="text-gray-600 hover:text-ronlon-600">Products</a></li>
+            <li><span class="text-gray-400">/</span></li>
+            <li class="text-ronlon-600 font-medium">{{ product.name }}</li>
+        </ol>
+    </nav>
+    
+    <!-- Product Detail -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Product Image -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="aspect-video bg-gray-100">
+                <img src="{{ product.image }}" alt="{{ product.name }}" 
+                     class="w-full h-full object-cover"
+                     onerror="this.src='https://via.placeholder.com/800x600?text=Product+Image'">
+            </div>
+        </div>
+        
+        <!-- Product Info -->
+        <div>
+            <div class="flex items-center gap-2 mb-4">
+                <span class="text-sm px-3 py-1 bg-ronlon-100 text-ronlon-700 rounded-full capitalize">
+                    {{ product.category }}
+                </span>
+                <span class="text-sm px-3 py-1 bg-gray-100 text-gray-600 rounded-full capitalize">
+                    {{ product.type }}
+                </span>
+                {% if product.badge %}
+                <span class="text-sm px-3 py-1 bg-ronlon-600 text-white rounded-full">
+                    {{ product.badge }}
+                </span>
+                {% endif %}
+            </div>
+            
+            <h1 class="text-3xl font-bold text-gray-900 mb-4">{{ product.name }}</h1>
+            <p class="text-gray-600 mb-6">{{ product.long_description or product.description }}</p>
+            
+            <!-- Specifications -->
+            {% set specs = product.specs | from_json %}
+            {% if specs %}
+            <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                <h3 class="font-semibold text-gray-900 mb-4">Specifications</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    {% for key, value in specs.items() %}
+                    <div>
+                        <span class="text-sm text-gray-600">{{ key }}</span>
+                        <p class="font-medium text-gray-900">{{ value }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap gap-4">
+                <a href="{{ url_for('contact') }}" class="bg-ronlon-600 text-white px-8 py-3 rounded-lg hover:bg-ronlon-700 transition-colors font-medium">
+                    Get Quote
+                </a>
+                <a href="tel:{{ config.contact.phone | replace(' ', '') }}" class="border border-gray-300 text-gray-700 px-8 py-3 rounded-lg hover:bg-gray-50 transition-colors font-medium">
+                    Call Now
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Features & Applications -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+        <!-- Features -->
+        {% set features = product.features | from_json %}
+        {% if features %}
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">Features</h3>
+            <ul class="space-y-3">
+                {% for feature in features %}
+                <li class="flex items-start gap-3">
+                    <i data-lucide="check-circle" class="w-5 h-5 text-ronlon-600 mt-0.5"></i>
+                    <span class="text-gray-700">{{ feature }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        <!-- Applications -->
+        {% set applications = product.applications | from_json %}
+        {% if applications %}
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">Applications</h3>
+            <div class="flex flex-wrap gap-2">
+                {% for app in applications %}
+                <span class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm">
+                    {{ app }}
+                </span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Related Products -->
+    {% if related_products %}
+    <div class="mt-16">
+        <h2 class="text-2xl font-bold text-gray-900 mb-8">Related Products</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            {% for related in related_products %}
+            <a href="{{ url_for('product_detail', slug=related.slug) }}" class="group bg-white rounded-xl shadow-sm border hover:shadow-lg transition-shadow">
+                <div class="aspect-video bg-gray-100 rounded-t-xl overflow-hidden">
+                    <img src="{{ related.image }}" alt="{{ related.name }}" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="p-4">
+                    <h3 class="font-medium text-gray-900 text-sm line-clamp-2">{{ related.name }}</h3>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

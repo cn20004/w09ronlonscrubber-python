@@ -1,0 +1,11 @@
+{
+  "name": "w09ronlonscrubber-python",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RONLON Industrial Cleaning Equipment - Flask Application",
+  "scripts": {
+    "dev": "bash ./scripts/dev.sh",
+    "start": "bash ./scripts/start.sh",
+    "build": "echo 'Flask project - no build required'"
+  }
+}

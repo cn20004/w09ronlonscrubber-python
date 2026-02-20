@@ -1,0 +1,12 @@
+# SSH 配置
+# 添加到 ~/.ssh/config 文件中
+
+Host ronlonscrubber
+    HostName 107.173.171.189
+    User root
+    Port 22
+    IdentityFile ~/.ssh/id_rsa
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+
+# 使用方式: ssh ronlonscrubber

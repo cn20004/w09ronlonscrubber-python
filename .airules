@@ -1,0 +1,40 @@
+# AI 规则配置文件
+
+[rules]
+# 端口规则
+dev_port = 5000
+prod_port = 8009
+port_locked = true
+
+# 进程管理
+auto_start_service = false
+auto_restart_service = false
+auto_kill_process = false
+
+# 执行模式
+batch_execution = true
+confirm_before_action = false
+
+[server]
+type = "vps"
+provider = "racknerd"
+ip = "107.173.171.189"
+user = "root"
+password = "jK739NHc41jUam1qYJ"
+ssh_port = 22
+domain = "ronlonscrubber.com"
+deploy_dir = "/var/www/w09ronlonscrubber-python"
+
+[project]
+name = "w09ronlonscrubber-python"
+type = "flask"
+database = "sqlite"
+
+[brand]
+name = "RONLON"
+phone = "+86 180 6663 3292"
+email = "sales@ronlon.com"
+
+[admin]
+username = "admin"
+password = "SeGa800x"

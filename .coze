@@ -1,0 +1,22 @@
+# 项目部署配置
+# 开发环境端口: 5000
+# 生产环境端口: 8009 (仅部署时使用)
+
+[project]
+name = "w09ronlonscrubber-python"
+entrypoint = "app.py"
+requires = ["python-3.12"]
+port = 5000
+
+[dev]
+build = ["pip", "install", "-r", "requirements.txt"]
+run = ["python", "app.py"]
+port = 5000
+
+[deploy]
+# 部署目录: /var/www/w09ronlonscrubber-python
+# 进程名称: w09ronlonscrubber-python
+# 生产环境端口: 8009
+build = ["pip", "install", "-r", "requirements.txt"]
+run = ["gunicorn", "-w", "4", "-b", "0.0.0.0:8009", "--access-logfile", "-", "--error-logfile", "-", "app:app"]
+port = 8009

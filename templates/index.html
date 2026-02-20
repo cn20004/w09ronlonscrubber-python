@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.site.name }} - Professional Industrial Floor Scrubbers & Sweepers{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-gray-900 via-gray-800 to-ronlon-900 text-white">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="container mx-auto px-4 py-24 relative z-10">
+        <div class="max-w-3xl">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                Professional Industrial Floor Scrubbers & Sweepers
+            </h1>
+            <p class="text-xl text-gray-300 mb-8">
+                High-quality cleaning equipment for warehouses, factories, shopping malls, and more. 
+                Reliable, efficient, and cost-effective solutions for your business.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="{{ url_for('products') }}" class="bg-ronlon-600 text-white px-8 py-4 rounded-lg hover:bg-ronlon-700 transition-colors font-semibold text-lg">
+                    View Products
+                </a>
+                <a href="{{ url_for('contact') }}" class="bg-white text-ronlon-600 px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors font-semibold text-lg">
+                    Get Free Quote
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="bg-white py-12 border-b">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl font-bold text-ronlon-600 mb-2">15+</div>
+                <div class="text-gray-600">Years Experience</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-ronlon-600 mb-2">{{ total_products }}</div>
+                <div class="text-gray-600">Product Models</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-ronlon-600 mb-2">50+</div>
+                <div class="text-gray-600">Countries Served</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-ronlon-600 mb-2">1000+</div>
+                <div class="text-gray-600">Happy Customers</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-20">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Featured Products</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                Discover our most popular industrial cleaning machines, trusted by businesses worldwide
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for product in featured_products %}
+            <a href="{{ url_for('product_detail', slug=product.slug) }}" class="group bg-white rounded-xl shadow-sm border hover:shadow-lg transition-shadow">
+                <div class="aspect-video bg-gray-100 rounded-t-xl overflow-hidden relative">
+                    <img src="{{ product.image }}" alt="{{ product.name }}" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    {% if product.badge %}
+                    <span class="absolute top-2 left-2 bg-ronlon-600 text-white px-3 py-1 rounded-full text-xs font-medium">
+                        {{ product.badge }}
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2">{{ product.name }}</h3>
+                    <p class="text-sm text-gray-600 mb-3">{{ product.description[:80] }}...</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs px-2 py-1 bg-gray-100 rounded text-gray-600 capitalize">
+                            {{ product.category }}
+                        </span>
+                        <span class="text-ronlon-600 font-medium text-sm group-hover:underline">
+                            View Details →
+                        </span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-12">
+            <a href="{{ url_for('products') }}" class="inline-flex items-center gap-2 bg-gray-900 text-white px-8 py-3 rounded-lg hover:bg-gray-800 transition-colors font-medium">
+                View All Products
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="py-20 bg-gray-100">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Product Categories</h2>
+            <p class="text-gray-600">Choose the right equipment for your cleaning needs</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Floor Scrubbers -->
+            <div class="bg-white rounded-xl p-8 shadow-sm hover:shadow-lg transition-shadow">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-16 h-16 bg-ronlon-100 rounded-xl flex items-center justify-center">
+                        <i data-lucide="droplets" class="w-8 h-8 text-ronlon-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900">Floor Scrubbers</h3>
+                        <p class="text-gray-600">Deep cleaning with water and detergent</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    Industrial floor scrubbers for thorough cleaning of warehouses, factories, 
+                    shopping malls, and commercial buildings. Available in ride-on, walk-behind, 
+                    and mini models.
+                </p>
+                <a href="{{ url_for('products', category='scrubber') }}" class="inline-flex items-center gap-2 text-ronlon-600 font-medium hover:gap-3 transition-all">
+                    Browse Scrubbers <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+            
+            <!-- Floor Sweepers -->
+            <div class="bg-white rounded-xl p-8 shadow-sm hover:shadow-lg transition-shadow">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-16 h-16 bg-ronlon-100 rounded-xl flex items-center justify-center">
+                        <i data-lucide="wind" class="w-8 h-8 text-ronlon-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900">Floor Sweepers</h3>
+                        <p class="text-gray-600">Efficient dry cleaning and dust collection</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    Industrial floor sweepers for quick and efficient removal of dust, debris, 
+                    and waste. Perfect for warehouses, parking lots, streets, and outdoor areas.
+                </p>
+                <a href="{{ url_for('products', category='sweeper') }}" class="inline-flex items-center gap-2 text-ronlon-600 font-medium hover:gap-3 transition-all">
+                    Browse Sweepers <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-20">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Why Choose RONLON?</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                We are committed to providing the best industrial cleaning solutions for your business
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center p-6">
+                <div class="w-16 h-16 bg-ronlon-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="badge-check" class="w-8 h-8 text-ronlon-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Premium Quality</h3>
+                <p class="text-gray-600">
+                    All our machines are built with high-quality components and undergo rigorous quality testing.
+                </p>
+            </div>
+            
+            <div class="text-center p-6">
+                <div class="w-16 h-16 bg-ronlon-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="headphones" class="w-8 h-8 text-ronlon-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Global Support</h3>
+                <p class="text-gray-600">
+                    We provide comprehensive after-sales support and spare parts supply worldwide.
+                </p>
+            </div>
+            
+            <div class="text-center p-6">
+                <div class="w-16 h-16 bg-ronlon-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="truck" class="w-8 h-8 text-ronlon-600"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Fast Delivery</h3>
+                <p class="text-gray-600">
+                    Efficient logistics network ensures quick delivery to customers around the globe.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-ronlon-600">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-4xl font-bold text-white mb-6">Ready to Get Started?</h2>
+        <p class="text-xl text-orange-100 mb-8 max-w-2xl mx-auto">
+            Contact us today for a free quote or to discuss your cleaning equipment needs
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="{{ url_for('contact') }}" class="bg-white text-ronlon-600 px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors font-semibold text-lg">
+                Get Free Quote
+            </a>
+            <a href="tel:{{ config.contact.phone | replace(' ', '') }}" class="border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-ronlon-600 transition-colors font-semibold text-lg">
+                Call Us Now
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

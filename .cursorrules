@@ -1,0 +1,68 @@
+# AI 助手规则 (AI Assistant Rules)
+
+## ⚠️ 端口规则 [CRITICAL]
+
+**开发环境端口: 5000**
+**生产环境端口: 8015**
+
+- 开发模式: 默认端口 5000
+- 生产模式: 端口 8015 (仅部署到服务器时使用)
+- **9000 端口禁止使用** (沙箱系统服务)
+
+## ⚠️ 进程管理规则 [CRITICAL]
+
+**禁止 AI 自动启动、重启、关闭或中断任何服务进程！**
+
+## ⚠️ 执行规则 [CRITICAL]
+
+**AI 必须一口气完成所有可执行的工作，不要停下来问用户！**
+
+## 服务器配置
+
+### VPS 信息 (RackNerd)
+- **IP地址**: 107.173.171.189
+- **用户名**: root
+- **SSH端口**: 22
+- **密码**: 见 .env 文件
+
+### Cloudflare 配置
+- **域名**: ronlonscrubber.com
+- **API Token**: 见 .env.cloudflare 文件
+- **Account ID**: 1d0ffcf050ee5df3adcc3c3c9c2e4554
+
+### 项目配置
+- **域名**: ronlonscrubber.com
+- **部署目录**: /var/www/w09ronlonscrubber-python
+- **生产端口**: 8015
+
+## 技术栈
+
+- Flask 3.0.0
+- Flask-SQLAlchemy 3.1.1
+- SQLite
+- Gunicorn (生产环境)
+- Nginx (反向代理)
+
+## 品牌信息
+
+- 品牌名称: RONLON
+- 联系电话: +86 180 6663 3292
+- 邮箱: sales@ronlon.com
+
+## 默认管理员账号
+
+- 用户名: admin
+- **密码**: 见服务器部署文档
+
+## Git 仓库配置
+
+### 远程仓库
+| 名称 | 平台 | 地址 |
+|------|------|------|
+| origin | Gitee (国内) | https://gitee.com/cn20004/w09ronlonscrubber-python |
+| github | GitHub (国外) | https://github.com/cn20004/w09ronlonscrubber-python |
+
+### 推送命令
+```bash
+git push origin main && git push github main
+```

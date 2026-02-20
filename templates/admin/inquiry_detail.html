@@ -1,0 +1,79 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Inquiry Details{% endblock %}
+{% block page_title %}Inquiry from {{ inquiry.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl">
+    <div class="mb-6">
+        <a href="{{ url_for('admin_inquiries') }}" class="inline-flex items-center gap-2 text-gray-500 hover:text-gray-700">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            Back to Inquiries
+        </a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm p-6">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="text-xl font-bold text-gray-900">{{ inquiry.name }}</h2>
+                <p class="text-gray-500">{{ inquiry.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+            </div>
+            {% if not inquiry.is_read %}
+            <span class="px-3 py-1 text-sm rounded bg-orange-100 text-orange-700">New</span>
+            {% endif %}
+        </div>
+        
+        <div class="grid grid-cols-2 gap-6 mb-6">
+            <div>
+                <label class="block text-sm font-medium text-gray-500 mb-1">Email</label>
+                <a href="mailto:{{ inquiry.email }}" class="text-orange-600 hover:underline">{{ inquiry.email }}</a>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-500 mb-1">Phone</label>
+                <p class="text-gray-900">{{ inquiry.phone or '-' }}</p>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-500 mb-1">Company</label>
+                <p class="text-gray-900">{{ inquiry.company or '-' }}</p>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-500 mb-1">Country</label>
+                <p class="text-gray-900">{{ inquiry.country or '-' }}</p>
+            </div>
+            
+            <div class="col-span-2">
+                <label class="block text-sm font-medium text-gray-500 mb-1">Product Interest</label>
+                <p class="text-gray-900 capitalize">{{ inquiry.product_interest or 'General Inquiry' }}</p>
+            </div>
+        </div>
+        
+        <div class="border-t pt-6">
+            <label class="block text-sm font-medium text-gray-500 mb-2">Message</label>
+            <div class="bg-gray-50 rounded-lg p-4">
+                <p class="text-gray-900 whitespace-pre-wrap">{{ inquiry.message }}</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-4 mt-6 pt-6 border-t">
+            <a href="mailto:{{ inquiry.email }}" class="inline-flex items-center gap-2 bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                Reply via Email
+            </a>
+            {% if inquiry.phone %}
+            <a href="tel:{{ inquiry.phone }}" class="inline-flex items-center gap-2 border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+                Call
+            </a>
+            {% endif %}
+            <form action="{{ url_for('admin_inquiry_delete', id=inquiry.id) }}" method="POST" class="inline ml-auto" onsubmit="return confirm('Are you sure?')">
+                <button type="submit" class="text-red-600 hover:text-red-700 transition-colors">
+                    Delete
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

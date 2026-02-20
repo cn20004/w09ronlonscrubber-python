@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Blog - {{ config.site.name }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gray-900 text-white py-20">
+    <div class="container mx-auto px-4">
+        <div class="max-w-3xl">
+            <h1 class="text-5xl font-bold mb-6">Blog</h1>
+            <p class="text-xl text-gray-300">
+                Industry insights, cleaning tips, and equipment guides
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Blog List -->
+<section class="py-20">
+    <div class="container mx-auto px-4">
+        {% if blogs %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for blog in blogs %}
+            <a href="{{ url_for('blog_detail', slug=blog.slug) }}" class="group bg-white rounded-xl shadow-sm border hover:shadow-lg transition-shadow">
+                <div class="aspect-video bg-gray-100 rounded-t-xl overflow-hidden">
+                    {% if blog.image %}
+                    <img src="{{ blog.image }}" alt="{{ blog.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center bg-gray-200">
+                        <i data-lucide="file-text" class="w-12 h-12 text-gray-400"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="p-5">
+                    {% if blog.category %}
+                    <span class="text-xs px-2 py-1 bg-orange-100 text-orange-700 rounded">{{ blog.category }}</span>
+                    {% endif %}
+                    <h3 class="font-semibold text-gray-900 mt-3 mb-2 group-hover:text-orange-600 transition-colors">
+                        {{ blog.title }}
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-3">{{ blog.excerpt or blog.content[:150] }}...</p>
+                    <p class="text-xs text-gray-400">{{ blog.published_at.strftime('%B %d, %Y') if blog.published_at else '' }}</p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-16">
+            <i data-lucide="file-text" class="w-16 h-16 text-gray-300 mx-auto mb-4"></i>
+            <h3 class="text-xl font-semibold text-gray-900 mb-2">No posts yet</h3>
+            <p class="text-gray-600">Check back soon for new content!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
