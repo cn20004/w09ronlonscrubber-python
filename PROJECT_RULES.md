@@ -43,13 +43,18 @@
 
 ## Git 仓库
 
-| 平台 | 名称 | 地址 |
-|------|------|------|
-| Gitee (国内) | origin | https://gitee.com/cn20004/w09ronlonscrubber-python |
-| GitHub (国外) | github | https://github.com/cn20004/w09ronlonscrubber-python |
+| 平台 | 名称 | 地址 | API Token |
+|------|------|------|-----------|
+| Gitee (国内) | origin | https://gitee.com/cn20004/w09ronlonscrubber-python | 见 .env.git |
+| GitHub (国外) | github | https://github.com/cn20004/w09ronlonscrubber-python | 见 .env.git |
 
 ### 推送命令
 ```bash
 # 推送到两个仓库
 git push origin main && git push github main
 ```
+
+## 网站访问
+
+- 网站地址: https://www.ronlonscrubber.com
+- 后台地址: https://www.ronlonscrubber.com/admin/login

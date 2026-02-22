@@ -23,11 +23,11 @@
 - **IP地址**: 107.173.171.189
 - **用户名**: root
 - **SSH端口**: 22
-- **密码**: 见 .env 文件
+- **密码**: 见 .env.git 文件
 
 ### Cloudflare 配置
 - **域名**: ronlonscrubber.com
-- **API Token**: 见 .env.cloudflare 文件
+- **API Token**: 见 .env.git 文件
 - **Account ID**: 1d0ffcf050ee5df3adcc3c3c9c2e4554
 
 ### 项目配置
@@ -57,12 +57,21 @@
 ## Git 仓库配置
 
 ### 远程仓库
-| 名称 | 平台 | 地址 |
-|------|------|------|
-| origin | Gitee (国内) | https://gitee.com/cn20004/w09ronlonscrubber-python |
-| github | GitHub (国外) | https://github.com/cn20004/w09ronlonscrubber-python |
+| 名称 | 平台 | 地址 | API Token |
+|------|------|------|-----------|
+| origin | Gitee (国内) | https://gitee.com/cn20004/w09ronlonscrubber-python | 见 .env.git |
+| github | GitHub (国外) | https://github.com/cn20004/w09ronlonscrubber-python | 见 .env.git |
+
+### API Token (见 .env.git 文件)
+- **Gitee API Token**: 用于推送代码到 Gitee
+- **GitHub API Token**: 用于推送代码到 GitHub
 
 ### 推送命令
 ```bash
 git push origin main && git push github main
 ```
+
+## 网站访问
+
+- **网站**: https://www.ronlonscrubber.com
+- **后台**: https://www.ronlonscrubber.com/admin/login
